@@ -1,0 +1,20 @@
+# Copy this file to config/config.yaml and fill in your values.
+# config/config.yaml is git-ignored: never commit real names, keys or secrets.
+
+source:
+  # AMFI publishes the latest NAV of every scheme as a semicolon-separated text file.
+  # Check the URL in a browser first; AMFI has moved it before.
+  nav_url: "https://www.amfiindia.com/spages/NAVAll.txt"
+
+azure:
+  storage_account: "<your-storage-account-name>"   # ADLS Gen2 (hierarchical namespace ON)
+  container: "datalake"
+  layers:
+    bronze: "bronze/nav"    # raw files, exactly as downloaded
+    silver: "silver/nav"    # cleaned, typed Delta table
+    gold: "gold"            # business-ready tables (fund metrics, returns)
+
+warehouse:
+  server: "<your-server>.database.windows.net"
+  database: "fund_dw"
+  # Use Azure AD / managed identity or a Key Vault secret. No passwords in this file.

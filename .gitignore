@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local data (never commit raw data)
+data/
+
+# Secrets and local config
+.env
+config/config.yaml
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

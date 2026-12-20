@@ -1,0 +1,9 @@
+# Runtime (local scripts + shared logic)
+requests>=2.31
+pyyaml>=6.0
+azure-storage-file-datalake>=12.14
+azure-identity>=1.15
+
+# Development
+pytest>=8.0
+ruff>=0.5
